@@ -68,7 +68,7 @@ nav a:hover::after{right:0}
 .hi{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px;color:var(--blue-d)}
 .hi i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:8px;box-shadow:0 0 0 0 rgba(89,161,79,.6);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(89,161,79,0)}100%{box-shadow:0 0 0 0 rgba(89,161,79,0)}}
-.hero h1{font-size:clamp(38px,5.6vw,60px);margin-top:20px}
+.hero .txt{container-type:inline-size}.hero h1{font-size:34px;font-size:min(56px,8.8cqw);margin-top:20px}.hero h1 .l2{white-space:nowrap}
 .hero h1 .typed{color:var(--blue);border-right:3px solid var(--orange);padding-right:4px;white-space:nowrap}
 .hero p{font-size:19px;color:var(--soft);max-width:54ch;margin:20px 0 0}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}.hero .cta .btn{padding:0 15px}
@@ -91,13 +91,13 @@ nav a:hover::after{right:0}
 }
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px}.pic{display:contents}.photo{order:-1;width:min(230px,58vw)}.chips{order:2;margin-top:0;width:100%;max-width:640px}}
 @media(min-width:861px) and (max-width:1099px){.chip b{font-size:17px}}
-@media(max-width:350px){.hero h1{font-size:33px}}
+
 @media(max-width:480px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .cta .btn{flex:1 1 calc(50% - 5px);justify-content:center;padding:0 8px}footer .cta .btn{flex:1 1 calc(50% - 5px);justify-content:center;padding:0 10px}}
 </style>
 <section class="hero" id="top"><div class="wrap">
-  <div>
+  <div class="txt">
     <span class="hi"><i></i><span data-i="avail">Open to Data Analyst and BI roles</span></span>
-    <h1><span data-i="h1a">Hi, I'm Andrea.</span><br><span data-i="h1b">I turn</span><br><span class="typed" id="typed">payment data</span><br><span data-i="h1c">into clear answers.</span></h1>
+    <h1><span data-i="h1a">Hi, I'm Andrea.</span><br><span class="l2"><span data-i="h1b">I turn</span> <span class="typed" id="typed">payment data</span></span><br><span data-i="h1c">into clear answers.</span></h1>
     <p data-i="lead">Data Analyst with 2.5 years in fintech. At Fabrick, an open banking and payments platform, I write the SQL behind client reports, keep Oracle and MongoDB data reliable and run around ten dashboards. In my spare time I build data projects like the ones below.</p>
     <div class="cta">
       <a class="btn fill" href="#projects" data-i="cta1">See my projects</a>
@@ -239,7 +239,7 @@ kTitle:'Competenze e formazione',eduT:'Data Science Bootcamp, Pontia.tech',eduP:
 langT:'Lingue',langP:'Italiano (madrelingua), inglese (C1, tre anni di lavoro nel Regno Unito) e spagnolo (B2, tre anni in Spagna).',
 cTitle:'Parliamo dei tuoi dati',cText:'Cerco un ruolo da Data Analyst o BI, da remoto o ibrido in Piemonte e a Milano. Se al tuo team serve qualcuno che conosce i dati dei pagamenti e sa spiegare cosa significano, scrivimi.',
 dash:'Apri la dashboard',code:'Guarda il codice',q:'Domanda',soon:'In corso. Dashboard e codice online a gennaio 2027.',more:'Altre dashboard Tableau',
-words:['dati di pagamento','schemi di frode','query SQL','dati disordinati'],cv:'assets/cv/Andrea_Tricerri_CV_IT.pdf'}};
+words:['pagamenti','frodi','query SQL','dati grezzi'],cv:'assets/cv/Andrea_Tricerri_CV_IT.pdf'}};
 
 const P=[
  {c:'var(--blue)',img:'assets/img/ecb.jpg',dash:T+'PaymentsandFraudinEuropeECB/EUPaymentsandFraud',code:G+'payments-fraud-europe-ecb',stack:['Python','ECB API','PostgreSQL','Tableau'],
