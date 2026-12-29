@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--blue:#4a78bd;--blue-d:#2f5a9c;--sky:#eaf1fb;--ink:#1d2433;--soft:#5b6475;--line:#e3e7ee;--bg:#ffffff;--card:#ffffff;
- --orange:#f28e2b;--red:#e15759;--green:#59a14f;--teal:#4fb0a5}
+ --orange:#f28e2b;--red:#e15759;--green:#59a14f;--teal:#4fb0a5;--teal2:#1f7f75;--orange2:#a85a0f}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -72,17 +72,27 @@ nav a:hover::after{right:0}
 .hero h1 .typed{color:var(--blue);border-right:3px solid var(--orange);padding-right:4px;white-space:nowrap}
 .hero p{font-size:19px;color:var(--soft);max-width:54ch;margin:20px 0 0}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}.hero .cta .btn{padding:0 15px}
-.photo{position:relative;justify-self:center;width:min(380px,80vw);aspect-ratio:1}
+.pic{position:relative;justify-self:center;width:100%;max-width:480px}
+.photo{position:relative;margin:0 auto;width:min(320px,72vw);aspect-ratio:1}
 .photo .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--blue),var(--teal),var(--green),var(--orange),var(--red),var(--blue));animation:spin 14s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .photo img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);border-radius:50%;object-fit:cover;border:8px solid #fff;background:#fff}
-.chip{position:absolute;background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 12px 30px rgba(29,36,51,.14);font-size:13px;color:var(--soft);line-height:1.25;animation:float 6s ease-in-out infinite}
-.chip.c1{max-width:170px}.chip b{display:block;font:700 22px Sora;color:var(--ink)}
-.chip.c1{top:0;left:-14%}.chip.c1 b{color:var(--red)}
-.chip.c2{top:44%;right:-14%;animation-delay:-2s}.chip.c2 b{color:var(--blue)}
-.chip.c3{bottom:2%;left:-4%;animation-delay:-4s}.chip.c3 b{color:var(--green)}
-@keyframes float{50%{transform:translateY(-10px)}}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.photo{order:-1;width:min(300px,72vw)}.chip.c1{left:-6%}.chip.c2{right:-8%}}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.chip{background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 8px 22px rgba(29,36,51,.1);font-size:13px;color:var(--soft);line-height:1.25}
+.chip b{display:block;font:700 20px Sora,Inter,sans-serif;white-space:nowrap}
+@keyframes float{50%{transform:translateY(-8px)}}
+@media(min-width:1100px){
+.pic{height:460px}.photo{position:absolute;left:50%;top:70px;margin-left:-160px}
+.chips{display:contents}
+.chip{position:absolute;width:136px;animation:float 6s ease-in-out infinite}
+.chip.c1{left:0;top:16px}.chip.c4{right:0;top:16px;animation-delay:-1s}
+.chip.c5{left:-22px;top:178px;animation-delay:-3s}.chip.c2{right:-22px;top:190px;animation-delay:-2s}
+.chip.c3{left:0;bottom:16px;animation-delay:-4s}.chip.c6{right:0;bottom:16px;animation-delay:-5s}
+}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px}.pic{display:contents}.photo{order:-1;width:min(230px,58vw)}.chips{order:2;margin-top:0;width:100%;max-width:640px}}
+@media(min-width:861px) and (max-width:1099px){.chip b{font-size:17px}}
+@media(max-width:350px){.hero h1{font-size:33px}}
+@media(max-width:480px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .cta .btn{flex:1 1 calc(50% - 5px);justify-content:center;padding:0 8px}footer .cta .btn{flex:1 1 calc(50% - 5px);justify-content:center;padding:0 10px}}
 </style>
 <section class="hero" id="top"><div class="wrap">
   <div>
@@ -96,12 +106,16 @@ nav a:hover::after{right:0}
       <a class="btn" href="https://github.com/andreatricerri" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
-  <div class="photo">
-    <div class="ring" aria-hidden="true"></div>
-    <img src="assets/img/andrea.jpg" alt="Andrea Tricerri" width="310" height="310">
-    <div class="chip c1"><b data-i="pc">97.6%</b><span data-i="chip1">of frauds found in my PaySim project</span></div>
-    <div class="chip c2"><b data-i="yrs">2.5 yrs</b><span data-i="chip2">in fintech data</span></div>
-    <div class="chip c3"><b>4</b><span data-i="chip3">live dashboards</span></div>
+  <div class="pic">
+    <div class="photo"><div class="ring" aria-hidden="true"></div><img src="assets/img/andrea.jpg" alt="Andrea Tricerri" width="310" height="310"></div>
+    <div class="chips">
+      <div class="chip c1"><b data-i="pc" style="color:var(--red)">97.6%</b><span data-i="chip1">of frauds found in my PaySim project</span></div>
+      <div class="chip c2"><b data-i="yrs" style="color:var(--blue)">2.5 yrs</b><span data-i="chip2">in fintech data</span></div>
+      <div class="chip c3"><b data-i="ds" style="color:var(--green)">12</b><span data-i="chip3">dashboards on Tableau Public</span></div>
+      <div class="chip c4"><b data-i="tx" style="color:var(--blue-d)">6.3M</b><span data-i="chip4">transactions analysed in SQL</span></div>
+      <div class="chip c5"><b data-i="ct" style="color:var(--teal2)">3 countries</b><span data-i="chip5">Italy, UK and Spain: lived and worked there</span></div>
+      <div class="chip c6"><b data-i="tk" style="color:var(--orange2)">~180</b><span data-i="chip6">tickets a month on banking APIs</span></div>
+    </div>
   </div>
 </div></section>
 
@@ -195,9 +209,9 @@ footer small{display:block;margin-top:32px;opacity:.75;font-size:14px}
   <div class="cta">
     <a class="btn fill" href="mailto:andreatricerri.ds@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span data-i="mail">Email</span></a>
     <a class="btn fill" id="tel" href="tel:+393447989270"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span data-i="tel">Phone</span></a>
-    <a class="btn" href="https://www.linkedin.com/in/andreatricerri" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn" href="https://github.com/andreatricerri" target="_blank" rel="noopener">GitHub</a>
-    <a class="btn" href="https://public.tableau.com/app/profile/andrea.tricerri/vizzes" target="_blank" rel="noopener">Tableau Public</a>
+    <a class="btn fill" href="https://www.linkedin.com/in/andreatricerri" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>LinkedIn</a>
+    <a class="btn fill" href="https://github.com/andreatricerri" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>GitHub</a>
+    <a class="btn fill" href="https://public.tableau.com/app/profile/andrea.tricerri/vizzes" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Tableau Public</a>
   </div>
   <small>© 2026 Andrea Tricerri · Biella, Italy</small>
 </div></footer>
@@ -208,7 +222,7 @@ const T='https://public.tableau.com/app/profile/andrea.tricerri/viz/',G='https:/
 const L={
 en:{nav1:'Projects',nav2:'Story',nav3:'Skills',nav4:'Contact',avail:'Open to Data Analyst and BI roles',h1a:"Hi, I'm Andrea.",h1b:'I turn',h1c:'into clear answers.',
 lead:'Data Analyst with 2.5 years in fintech. At Fabrick, an open banking and payments platform, I write the SQL behind client reports, keep Oracle and MongoDB data reliable and run around ten dashboards. In my spare time I build data projects like the ones below.',
-cta1:'See my projects',cta2:'Download CV',mail:'Email',tel:'Phone',pc:'97.6%',yrs:'2.5 yrs',chip1:'of frauds found in my PaySim project',chip2:'in fintech data',chip3:'live dashboards',
+cta1:'See my projects',cta2:'Download CV',mail:'Email',tel:'Phone',pc:'97.6%',chip1:'of frauds found in my PaySim project',yrs:'2.5 yrs',chip2:'in fintech data',ds:'12',chip3:'dashboards on Tableau Public',tx:'6.3M',chip4:'transactions analysed in SQL',ct:'3 countries',chip5:'Italy, UK and Spain: lived and worked there',tk:'~180',chip6:'tickets a month on banking APIs',
 pTitle:'Projects',pIntro:'Each project starts from a real question, works through real or simulated data with SQL and ends with an interactive dashboard and the code on GitHub.',
 sTitle:'From coffee bars to SQL',sIntro:'I did not start in data. Years of running teams and projects taught me to ask what people need from a number, and that is still how I approach every analysis.',
 kTitle:'Skills and training',eduT:'Data Science Bootcamp, Pontia.tech',eduP:'Full-time, October 2023 to April 2024: Python, SQL, machine learning, deep learning and Tableau. The facial emotion recognition project comes from there.',
@@ -218,7 +232,7 @@ dash:'Open the dashboard',code:'See the code',q:'Question',soon:'In progress. Da
 words:['payment data','fraud patterns','SQL queries','messy datasets'],cv:'assets/cv/Andrea_Tricerri_CV_EN.pdf'},
 it:{nav1:'Progetti',nav2:'Storia',nav3:'Competenze',nav4:'Contatti',avail:'Disponibile per ruoli Data Analyst e BI',h1a:'Ciao, sono Andrea.',h1b:'Trasformo',h1c:'in risposte chiare.',
 lead:'Data Analyst con 2,5 anni nel fintech. In Fabrick, piattaforma di open banking e pagamenti, scrivo le query SQL dietro i report per i clienti, tengo affidabili i dati su Oracle e MongoDB e gestisco una decina di dashboard. Nel tempo libero costruisco progetti di analisi come quelli qui sotto.',
-cta1:'Guarda i progetti',cta2:'Scarica il CV',mail:'Email',tel:'Cellulare',pc:'97,6%',yrs:'2,5 anni',chip1:'delle frodi trovate nel progetto PaySim',chip2:'nei dati del fintech',chip3:'dashboard online',
+cta1:'Guarda i progetti',cta2:'Scarica il CV',mail:'Email',tel:'Cellulare',pc:'97,6%',chip1:'delle frodi trovate nel progetto PaySim',yrs:'2,5 anni',chip2:'nei dati del fintech',ds:'12',chip3:'dashboard su Tableau Public',tx:'6,3 mln',chip4:'transazioni analizzate in SQL',ct:'3 paesi',chip5:'Italia, UK e Spagna: ci ho vissuto e lavorato',tk:'~180',chip6:'ticket al mese su API bancarie',
 pTitle:'Progetti',pIntro:'Ogni progetto parte da una domanda concreta, passa per SQL su dati reali o simulati e finisce con una dashboard interattiva e il codice su GitHub.',
 sTitle:'Dal bancone al SQL',sIntro:'Non sono nato nei dati. Anni passati a guidare team e progetti mi hanno insegnato a chiedermi cosa serve davvero alle persone da un numero, ed è così che affronto ogni analisi.',
 kTitle:'Competenze e formazione',eduT:'Data Science Bootcamp, Pontia.tech',eduP:'Full-time, da ottobre 2023 ad aprile 2024: Python, SQL, machine learning, deep learning e Tableau. Il progetto sul riconoscimento delle emozioni nasce lì.',
@@ -275,7 +289,7 @@ function render(){
   ${p.img?`<a class="shot" href="${p.dash}" target="_blank" rel="noopener"><img src="${p.img}" alt="${x.t}" loading="lazy"></a>`:`<div class="shot soon">${d.soon}</div>`}
   <div><span class="tag" style="background:${p.c}">${x.tag}</span><h3>${x.t}</h3><p class="q">${x.q}</p><p class="find">${x.f}</p>
   <ul class="stack">${p.stack.map(s=>`<li>${s}</li>`).join('')}</ul>
-  <div class="plinks">${p.dash?`<a class="btn fill" href="${p.dash}" target="_blank" rel="noopener">${d.dash}</a>`:''}<a class="btn" href="${p.code}" target="_blank" rel="noopener">${d.code}</a></div></div></article>`}).join('');
+  <div class="plinks">${p.dash?`<a class="btn fill" href="${p.dash}" target="_blank" rel="noopener">${d.dash}</a>`:''}<a class="btn fill" href="${p.code}" target="_blank" rel="noopener">${d.code}</a></div></div></article>`}).join('');
  document.getElementById('steps').innerHTML=S.map(s=>{const x=s[lang];return `<div class="step reveal" style="--c:${s.c}"><div class="when">${x[0]}</div><h3>${x[1]}</h3><div class="where">${x[2]}</div><p>${x[3]}</p></div>`}).join('');
  document.getElementById('sk').innerHTML=K.map(k=>`<div class="reveal" style="--bg2:${k.bg};--fg2:${k.fg}"><h3>${k[lang]}</h3><ul>${k.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
  document.getElementById('b-en').setAttribute('aria-pressed',lang==='en');
